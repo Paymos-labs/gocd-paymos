@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<go-plugin id="io.paymos.gocd.notification" version="1">
+  <about>
+    <name>Paymos Crypto Payments Notification Plugin</name>
+    <version>1.0.0</version>
+    <target-go-version>24.1.0</target-go-version>
+    <description>GoCD stage-status notification plugin for Paymos, a custodial crypto payment processor accepting 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet deposit networks (11 withdrawal networks). Verifies signed Paymos Merchant API connectivity and optional Sandbox invoice smoke checks on pipeline stage events.</description>
+    <vendor>
+      <name>Paymos Labs</name>
+      <url>https://paymos.io</url>
+    </vendor>
+  </about>
+</go-plugin>

@@ -1,0 +1,73 @@
+<div class="form_item_block">
+  <label for="paymos_api_key">Paymos API Key:</label>
+  <input id="paymos_api_key"
+         type="text"
+         autocomplete="off"
+         placeholder="pk_test_... or pk_live_..."
+         ng-model="api_key" />
+  <span class="form_error" ng-show="GOINPUTNAME[api_key].$error.server">{{ GOINPUTNAME[api_key].$error.server }}</span>
+  <div class="form_hint">
+    Single shared API host <code>https://api.paymos.io</code>. Key prefix selects Sandbox (<code>pk_test_*</code> / <code>rk_test_*</code>) or Production (<code>pk_live_*</code> / <code>rk_live_*</code>).
+  </div>
+</div>
+
+<div class="form_item_block">
+  <label for="paymos_api_secret">Paymos API Secret:</label>
+  <input id="paymos_api_secret"
+         type="password"
+         autocomplete="new-password"
+         ng-model="api_secret" />
+  <span class="form_error" ng-show="GOINPUTNAME[api_secret].$error.server">{{ GOINPUTNAME[api_secret].$error.server }}</span>
+  <div class="form_hint">
+    Required whenever Paymos API Key is set. Stored encrypted by GoCD and never echoed in plain text.
+  </div>
+</div>
+
+<div class="form_item_block">
+  <label for="paymos_project_id">Paymos Project ID:</label>
+  <input id="paymos_project_id"
+         type="text"
+         autocomplete="off"
+         placeholder="prj_..."
+         ng-model="project_id" />
+  <span class="form_error" ng-show="GOINPUTNAME[project_id].$error.server">{{ GOINPUTNAME[project_id].$error.server }}</span>
+  <div class="form_hint">
+    Optional for <code>GET /v1/time</code> checks; required when Sandbox invoice smoke verification is enabled.
+  </div>
+</div>
+
+<div class="form_item_block">
+  <label for="paymos_notify_on_stage_pass">Notify Only on Stage Pass:</label>
+  <select id="paymos_notify_on_stage_pass"
+          ng-model="notify_on_stage_pass"
+          ng-init="notify_on_stage_pass = notify_on_stage_pass || 'true'">
+    <option value="true">true (run only when stage passes)</option>
+    <option value="false">false (run on any completed stage event)</option>
+  </select>
+  <span class="form_error" ng-show="GOINPUTNAME[notify_on_stage_pass].$error.server">{{ GOINPUTNAME[notify_on_stage_pass].$error.server }}</span>
+</div>
+
+<div class="form_item_block">
+  <label for="paymos_check_connectivity">Verify Paymos API Connectivity (<code>GET /v1/time</code>):</label>
+  <select id="paymos_check_connectivity"
+          ng-model="check_connectivity"
+          ng-init="check_connectivity = check_connectivity || 'true'">
+    <option value="true">true (signed GET /v1/time health check)</option>
+    <option value="false">false (disabled)</option>
+  </select>
+  <span class="form_error" ng-show="GOINPUTNAME[check_connectivity].$error.server">{{ GOINPUTNAME[check_connectivity].$error.server }}</span>
+</div>
+
+<div class="form_item_block">
+  <label for="paymos_sandbox_smoke_on_pass">Sandbox Invoice Smoke Check on Stage Pass:</label>
+  <select id="paymos_sandbox_smoke_on_pass"
+          ng-model="sandbox_smoke_on_pass"
+          ng-init="sandbox_smoke_on_pass = sandbox_smoke_on_pass || 'false'">
+    <option value="false">false (disabled)</option>
+    <option value="true">true (create and cancel a Sandbox invoice; requires pk_test_* key and project_id)</option>
+  </select>
+  <span class="form_error" ng-show="GOINPUTNAME[sandbox_smoke_on_pass].$error.server">{{ GOINPUTNAME[sandbox_smoke_on_pass].$error.server }}</span>
+  <div class="form_hint">
+    See <a href="https://paymos.io/docs/testing" target="_blank" rel="noopener noreferrer">Paymos Sandbox Testing</a> and <a href="https://paymos.io/docs/overview" target="_blank" rel="noopener noreferrer">Paymos API Overview</a>.
+  </div>
+</div>
